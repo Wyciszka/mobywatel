@@ -1,0 +1,14 @@
+{
+  "name": "mobywatel",
+  "private": true,
+  "description": "Prototyp mObywatela (na bazie mobywatel-ai) – wdrożenie na darmowym planie Cloudflare Workers",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

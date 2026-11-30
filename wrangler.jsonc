@@ -1,0 +1,23 @@
+// Wdrożenie na darmowym planie Cloudflare: pliki strony (mockup/) jako zasoby statyczne,
+// Worker (cloudflare/worker.js) sprawdza hasło i obsługuje /api/*, Durable Object „Znak” trzyma stan znaku mObywatela.
+// Instrukcja: README.md, sekcja „Wdrożenie na Cloudflare (bezpłatne)”.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mobywatel",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2025-11-01",
+
+  "assets": {
+    "directory": "./mockup",
+    "binding": "ASSETS",
+    // Worker obsługuje każde zapytanie, żeby opcjonalne hasło (DOSTEP_HASLO) chroniło całą stronę,
+    // także pliki statyczne. Adresy spoza /api/* Worker przekazuje do zasobów statycznych.
+    "run_worker_first": true
+  },
+
+  "durable_objects": {
+    "bindings": [{ "name": "ZNAK", "class_name": "Znak" }]
+  },
+  // Durable Objects z bazą SQLite są dostępne w darmowym planie Workers
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Znak"] }]
+}
